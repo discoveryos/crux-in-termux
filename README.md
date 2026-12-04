@@ -37,6 +37,28 @@ Run CRUX Linux inside Android Termux using `proot` without root access. Each ins
    ./install-crux.sh --uninstall
    ```
 
+## User Accounts
+
+- **Set your username during installation:** Pass your desired username as the second argument. Leave it blank to use the default username, `user`:
+
+  ```bash
+  bash install-crux.sh "" rahul
+  ```
+
+- **Enter as root** (green `crux:-#` prompt):
+
+  ```bash
+  start-crux
+  ```
+
+- **Enter directly as your normal user** (green `rahul:-$` prompt):
+
+  ```bash
+  start-crux rahul
+  ```
+
+- **Switch users inside the shell:** From root, run `su - rahul`. From your normal user, run `exit` to leave the shell, or `sudo su -` if sudo is installed. Install the sudo port from inside CRUX with `prt-get depinst sudo`.
+
 ## Notes & Troubleshooting
 
 - **Architecture (`aarch64` vs `x86_64`):** Most Android devices use `aarch64`. An `x86_64` rootfs will not run directly under `proot` without QEMU user-mode emulation.
