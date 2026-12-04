@@ -14,8 +14,31 @@ Run CRUX Linux inside Android Termux using `proot` without root access. Each ins
 ## Quick Start
 
 1. Save `install-crux.sh` in Termux and make it executable:
+
    ```bash
    chmod +x install-crux.sh
-2.Run with defaults (CRUX-ARM 3.8 aarch64):
-  ```bash
+   ```
+
+2. Run with defaults (CRUX-ARM 3.8 aarch64):
+
+   ```bash
    ./install-crux.sh
+   ```
+
+3. Run with custom options:
+
+   ```bash
+   ./install-crux.sh --url "https://example.com/crux-rootfs.tar.xz" --dir "$HOME/crux-custom" --name "crux"
+   ```
+
+4. Uninstall completely without reinstalling:
+
+   ```bash
+   ./install-crux.sh --uninstall
+   ```
+
+## Repository
+
+- **Repository:** [discoveryos/crux-in-termux](https://github.com/discoveryos/crux-in-termux)
+- **Description:** The crux linux in termux
+- **Language:** Not reported in the repository metadata.
