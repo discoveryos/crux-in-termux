@@ -37,6 +37,12 @@ Run CRUX Linux inside Android Termux using `proot` without root access. Each ins
    ./install-crux.sh --uninstall
    ```
 
+## Notes & Troubleshooting
+
+- **Architecture (`aarch64` vs `x86_64`):** Most Android devices use `aarch64`. An `x86_64` rootfs will not run directly under `proot` without QEMU user-mode emulation.
+- **Cleanup permission errors:** `proot` can leave read-only or special permission bits on files. The script runs `chmod -R u+w` before `rm -rf` to help remove them.
+- **Source ports (`prt-get` / `pkgmk`):** Building ports inside `proot` is slower than on native hardware and may encounter filesystem or mount limitations with certain build scripts.
+
 ## Repository
 
 - **Repository:** [discoveryos/crux-in-termux](https://github.com/discoveryos/crux-in-termux)
